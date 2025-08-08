@@ -1,0 +1,13 @@
+const { seedDatabase } = require('../src/lib/seed.ts');
+
+async function runSeed() {
+  try {
+    await seedDatabase();
+    process.exit(0);
+  } catch (error) {
+    console.error('Seeding failed:', error);
+    process.exit(1);
+  }
+}
+
+runSeed();
